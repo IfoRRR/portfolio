@@ -1,111 +1,82 @@
 <script setup>
-import { api } from '../api/client.js'
-
 defineProps({
   contact: { type: Object, required: true },
 })
 
-const emit = defineEmits(['stats-updated'])
-
-async function trackAndOpen(link, type, url) {
-  try {
-    await api.trackClick(link, type)
-    emit('stats-updated')
-  } catch {
-    // ignore
-  }
-  window.open(url, '_blank')
-}
-
-function openEmail(email) {
-  api.trackClick('email', 'contact').then(() => emit('stats-updated')).catch(() => {})
-  window.location.href = `mailto:${email}`
-}
-
-function openTelegram(tg) {
-  const username = tg.replace('@', '')
-  trackAndOpen('telegram', 'contact', `https://t.me/${username}`)
-}
-
-function openGithub(url) {
-  trackAndOpen('github', 'contact', url)
+function telegramUrl(value) {
+  return `https://t.me/${value.replace('@', '')}`
 }
 </script>
 
 <template>
-  <section id="contact">
+  <section id="contact" class="section contact-section">
     <div class="container">
-      <h2 class="section-title">Контакты</h2>
-      <p class="section-sub">Email, Telegram, GitHub и резюме</p>
+      <p class="section-label">Связаться</p>
+      <h2 class="section-heading">Контакты</h2>
 
-      <div class="contact-grid">
-        <button class="contact-card glass" @click="openEmail(contact.email)">
-          <span class="contact-icon">✉</span>
-          <span class="contact-label">Email</span>
-          <span class="contact-value mono">{{ contact.email }}</span>
-        </button>
-
-        <button class="contact-card glass" @click="openTelegram(contact.telegram)">
-          <span class="contact-icon">✈</span>
+      <div class="contact-list">
+        <a class="contact-link" :href="`mailto:${contact.email}`">
+          <span class="contact-label">Почта</span>
+          <span>{{ contact.email }}</span>
+        </a>
+        <a class="contact-link" :href="telegramUrl(contact.telegram)" target="_blank" rel="noopener noreferrer">
           <span class="contact-label">Telegram</span>
-          <span class="contact-value mono">{{ contact.telegram }}</span>
-        </button>
-
-        <button class="contact-card glass" @click="openGithub(contact.github)">
-          <span class="contact-icon">⌥</span>
+          <span>{{ contact.telegram }}</span>
+        </a>
+        <a class="contact-link" :href="contact.github" target="_blank" rel="noopener noreferrer">
           <span class="contact-label">GitHub</span>
-          <span class="contact-value mono">IfoRRR</span>
-        </button>
-
-        <button class="contact-card glass" @click="trackAndOpen('resume', 'resume', api.resumeUrl())">
-          <span class="contact-icon">↓</span>
-          <span class="contact-label">Резюме</span>
-          <span class="contact-value mono">PDF</span>
-        </button>
+          <span>IfoRRR</span>
+        </a>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.contact-grid {
+.section-label {
+  margin: 0 0 1rem;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.contact-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
 }
 
-.contact-card {
-  padding: 2rem;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  background: none;
-  color: inherit;
-  font: inherit;
-  width: 100%;
-}
-
-.contact-card:hover {
-  transform: translateY(-4px) rotate(1deg);
-  border-color: rgba(255, 107, 203, 0.4);
-  box-shadow: 0 8px 32px rgba(255, 107, 203, 0.15);
-}
-
-.contact-icon {
-  font-size: 2rem;
-  display: block;
-  margin-bottom: 0.75rem;
+.contact-link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: none;
 }
 
 .contact-label {
-  display: block;
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 0.25rem;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.63rem;
 }
 
-.contact-value {
-  color: var(--muted);
-  font-size: 0.85rem;
+@media (max-width: 700px) {
+  .contact-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .contact-link {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
 }
 </style>

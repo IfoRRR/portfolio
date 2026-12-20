@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { api } from './api/client.js'
 import HeroSection from './components/HeroSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
-import SkillsSection from './components/SkillsSection.vue'
+import AboutSection from './components/AboutSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import NavBar from './components/NavBar.vue'
 
@@ -31,67 +31,25 @@ onMounted(loadData)
 </script>
 
 <template>
-  <NavBar />
+  <NavBar :name="about?.name" />
 
   <main v-if="loading" class="loading-screen">
-    <div class="loader mono">loading portfolio...</div>
+    <p class="loader">Загружаю портфолио</p>
   </main>
 
   <main v-else-if="error" class="loading-screen">
-    <p class="error-msg">⚠ {{ error }}</p>
-    <p class="hint mono">Запусти Go-бэкенд: cd backend && go run .</p>
+    <p class="error-msg">Не удалось загрузить данные: {{ error }}</p>
+    <p class="hint">Попробуйте обновить страницу чуть позже.</p>
   </main>
 
   <main v-else>
     <HeroSection :about="about" />
     <ProjectsSection :projects="projects" />
-    <SkillsSection :skills="about.skills" />
+    <AboutSection :about="about" />
     <ContactSection :contact="about.contact" />
   </main>
 
-  <footer class="footer mono">
-    <span>© 2026 {{ about?.name }}</span>
-    <span class="footer-dot">·</span>
-    <span>Go + Vue</span>
+  <footer class="footer">
+    <div class="container">Артём Зайцев · Backend-разработка</div>
   </footer>
 </template>
-
-<style scoped>
-.loading-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.loader {
-  color: var(--accent2);
-  animation: pulse-glow 1.5s ease infinite;
-}
-
-.error-msg {
-  color: var(--accent1);
-  font-size: 1.1rem;
-}
-
-.hint {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.footer {
-  text-align: center;
-  padding: 2rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.footer-dot {
-  opacity: 0.4;
-}
-</style>

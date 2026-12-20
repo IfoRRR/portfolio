@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#EFECE6"/>
+  <rect x="30" y="28" width="580" height="344" fill="#F7F5F0" stroke="#DCD8CE"/>
+  <path d="M30 78H610" stroke="#DCD8CE"/>
+  <circle cx="54" cy="53" r="4" fill="#B84A27"/>
+  <circle cx="70" cy="53" r="4" fill="#DCD8CE"/>
+  <circle cx="86" cy="53" r="4" fill="#DCD8CE"/>
+  <text x="54" y="133" fill="#181817" font-family="Arial,sans-serif" font-size="24">URL Shortener</text>
+  <text x="54" y="162" fill="#6E6D68" font-family="Arial,sans-serif" font-size="14">Длинная ссылка — короткий адрес.</text>
+  <rect x="54" y="190" width="390" height="48" fill="#F7F5F0" stroke="#DCD8CE"/>
+  <text x="70" y="220" fill="#6E6D68" font-family="monospace" font-size="13">https://example.com/article</text>
+  <rect x="454" y="190" width="102" height="48" fill="#181817"/>
+  <text x="474" y="220" fill="#F7F5F0" font-family="Arial,sans-serif" font-size="13">Сократить</text>
+  <path d="M54 270H556" stroke="#DCD8CE"/>
+  <text x="54" y="302" fill="#6E6D68" font-family="Arial,sans-serif" font-size="13">Короткая ссылка</text>
+  <text x="54" y="332" fill="#181817" font-family="monospace" font-size="15">portfolio.onrender.com/short</text>
+  <text x="487" y="332" fill="#6E6D68" font-family="Arial,sans-serif" font-size="13">Копировать</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#EFECE6"/>
+  <rect x="30" y="28" width="580" height="344" fill="#F7F5F0" stroke="#DCD8CE"/>
+  <path d="M30 78H610" stroke="#DCD8CE"/>
+  <text x="54" y="59" fill="#181817" font-family="Arial,sans-serif" font-size="16">Командная доска</text>
+  <text x="474" y="59" fill="#6E6D68" font-family="Arial,sans-serif" font-size="12">Общая работа</text>
+  <text x="54" y="113" fill="#6E6D68" font-family="Arial,sans-serif" font-size="12">Новые</text>
+  <text x="250" y="113" fill="#6E6D68" font-family="Arial,sans-serif" font-size="12">В работе</text>
+  <text x="448" y="113" fill="#6E6D68" font-family="Arial,sans-serif" font-size="12">Готово</text>
+  <path d="M225 96V347M423 96V347" stroke="#DCD8CE"/>
+  <rect x="54" y="130" width="150" height="78" fill="#EFECE6"/>
+  <text x="68" y="157" fill="#181817" font-family="Arial,sans-serif" font-size="13">Обсудить API</text>
+  <text x="68" y="184" fill="#6E6D68" font-family="Arial,sans-serif" font-size="11">Комментарий</text>
+  <rect x="54" y="222" width="150" height="78" fill="#EFECE6"/>
+  <text x="68" y="249" fill="#181817" font-family="Arial,sans-serif" font-size="13">Проверить форму</text>
+  <text x="68" y="276" fill="#6E6D68" font-family="Arial,sans-serif" font-size="11">Вложение</text>
+  <rect x="250" y="130" width="150" height="78" fill="#EFECE6"/>
+  <rect x="250" y="130" width="3" height="78" fill="#181817"/>
+  <text x="264" y="157" fill="#181817" font-family="Arial,sans-serif" font-size="13">Обновить доску</text>
+  <text x="264" y="184" fill="#6E6D68" font-family="Arial,sans-serif" font-size="11">Назначен участник</text>
+  <rect x="448" y="130" width="140" height="78" fill="#EFECE6"/>
+  <text x="462" y="157" fill="#181817" font-family="Arial,sans-serif" font-size="13">Проверить вход</text>
+  <text x="462" y="184" fill="#6E6D68" font-family="Arial,sans-serif" font-size="11">Обновлено</text>
+</svg>

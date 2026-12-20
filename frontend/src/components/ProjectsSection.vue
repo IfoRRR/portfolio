@@ -1,7 +1,7 @@
 <script setup>
 import { api } from '../api/client.js'
 
-const props = defineProps({
+defineProps({
   projects: { type: Array, required: true },
 })
 
@@ -11,158 +11,301 @@ const projectDefinitions = [
   {
     key: 'URL-SHORTENER',
     aliases: ['url-shortener'],
-    group: 'Pet-проекты',
+    year: '2026',
+    period: 'АПРЕЛЬ',
     name: 'URL Shortener',
-    description: 'Сервис коротких ссылок с API, Vue-интерфейсом и хранением данных.',
-    language: 'Go + Vue',
+    description: 'Создание коротких ссылок, перенаправление и статистика переходов.',
+    tags: ['Backend', 'Go', 'Vue', 'SQLite'],
+    preview: '/previews/shortener.svg',
     demo: 'https://portfolio-gpt5-shortener-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/URL-SHORTENER',
   },
   {
     key: 'WEB-socket',
     aliases: ['web-socket'],
-    group: 'Pet-проекты',
+    year: '2026',
+    period: 'МАЙ',
     name: 'WebSocket Chat',
-    description: 'Чат с комнатами, real-time сообщениями и REST API.',
-    language: 'Go + WebSocket',
+    description: 'Чат с комнатами, обменом сообщениями в реальном времени и историей.',
+    tags: ['Backend', 'WebSocket', 'SQLite'],
+    preview: '/previews/chat.svg',
     demo: 'https://portfolio-gpt5-chat-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/WEB-socket',
   },
   {
     key: 'vk-quiz',
     aliases: ['quiz'],
-    group: 'VK-кейсы',
-    name: 'Quiz',
-    description: 'Многопользовательский квиз с WebSocket-событиями.',
-    language: 'Go + WebSocket',
+    year: '2026',
+    period: 'ОКТЯБРЬ',
+    name: 'Live Quiz',
+    description: 'Квиз с комнатами, таймером вопроса и общим табло.',
+    tags: ['Backend', 'Realtime', 'WebSocket'],
+    preview: '/previews/quiz.svg',
     demo: 'https://portfolio-gpt5-quiz-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/vk-quiz',
   },
   {
     key: 'vk-kanban',
     aliases: ['kanban', 'cases'],
-    group: 'VK-кейсы',
+    year: '2026',
+    period: 'НОЯБРЬ',
     name: 'Kanban / Cases',
-    description: 'Доска задач и демонстрация работы с комнатами.',
-    language: 'Go',
+    description: 'Командная доска с ролями, комментариями и обновлениями в реальном времени.',
+    tags: ['Backend', 'Realtime', 'Go'],
+    preview: '/previews/kanban.svg',
     demo: 'https://portfolio-gpt5-kanban-demo.onrender.com/board/',
     github: 'https://github.com/IfoRRR/vk-kanban',
   },
-  {
-    key: 'meeting-room-mvp',
-    aliases: ['meeting'],
-    group: 'VK-кейсы',
-    name: 'Переговорные',
-    description: 'Бронирование переговорных комнат без двойных броней.',
-    language: 'Go + PostgreSQL',
-    demo: null,
-    github: 'https://github.com/IfoRRR/meeting-room-mvp',
-  },
 ]
 
-function findApiProject(definition) {
+function findApiProject(definition, projects) {
   const names = [definition.key, ...definition.aliases]
-  return props.projects.find((project) =>
+  return projects.find((project) =>
     names.some((name) => project.name?.toLowerCase() === name.toLowerCase()),
   )
 }
 
-function trackAndOpen(project, url, type) {
+function trackClick(project, type) {
   api.trackClick(project.name, type).then(() => emit('stats-updated')).catch(() => {})
-  window.open(url, '_blank', 'noopener,noreferrer')
 }
 </script>
 
 <template>
-  <section id="projects">
+  <section id="projects" class="section projects-section">
     <div class="container">
-      <h2 class="section-title">Проекты</h2>
-      <p class="section-sub">Два pet-проекта и три практических кейса.</p>
+      <div class="projects-heading">
+        <div>
+          <p class="section-label">Работы</p>
+          <h2 class="section-heading">Избранные проекты</h2>
+        </div>
+        <p class="projects-count mono">Go / Vue / WebSocket</p>
+      </div>
 
-      <div v-for="group in ['Pet-проекты', 'VK-кейсы']" :key="group" class="project-group">
-        <h3 class="group-title">{{ group }}</h3>
-        <div class="projects-list">
-          <article
-            v-for="definition in projectDefinitions.filter((item) => item.group === group)"
-            :key="definition.key"
-            class="project-card"
-          >
-            <div class="project-copy">
-              <p class="project-type mono">{{ definition.language }}</p>
-              <h3 class="project-name">{{ definition.name }}</h3>
-              <p class="project-desc">{{ definition.description }}</p>
-            </div>
-            <div class="project-actions">
-              <button
-                v-if="definition.demo"
-                class="project-link project-link-primary"
-                @click="trackAndOpen(definition, definition.demo, 'demo')"
+      <div class="project-list">
+        <article
+          v-for="definition in projectDefinitions"
+          :key="definition.key"
+          class="project-row"
+        >
+          <p class="project-date mono">
+            <span>{{ definition.year }}</span>
+            <span>{{ definition.period }}</span>
+          </p>
+
+          <div class="project-main">
+            <h3 class="project-name">{{ definition.name }}</h3>
+            <p class="project-description">{{ definition.description }}</p>
+            <ul class="project-tags" :aria-label="`Технологии проекта ${definition.name}`">
+              <li v-for="tag in definition.tags" :key="tag">{{ tag }}</li>
+            </ul>
+            <div class="project-links">
+              <a
+                :href="definition.demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click="trackClick(definition, 'demo')"
               >
                 Демо
-              </button>
-              <button v-else class="project-link project-link-primary" disabled title="Для демо нужна PostgreSQL">
-                Демо требует БД
-              </button>
-              <button
-                class="project-link"
-                @click="trackAndOpen(definition, findApiProject(definition)?.url || definition.github, 'project')"
+              </a>
+              <a
+                :href="findApiProject(definition, projects)?.url || definition.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click="trackClick(definition, 'project')"
               >
                 GitHub
-              </button>
+              </a>
             </div>
-          </article>
-        </div>
+          </div>
+
+          <figure class="project-preview">
+            <img :src="definition.preview" :alt="`Иллюстрация проекта «${definition.name}»`" loading="lazy" />
+          </figure>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.project-group + .project-group { margin-top: 3.5rem; }
-.group-title {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.projects-list { display: grid; gap: 0.75rem; }
-.project-card {
+.projects-heading {
   display: flex;
+  align-items: end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.section-label {
+  margin: 0 0 1rem;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.projects-count {
+  margin: 0 0 0.35rem;
+  color: var(--quiet);
+  font-size: 0.68rem;
+}
+
+.project-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) minmax(220px, 30%);
   align-items: center;
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+  min-height: 190px;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
 }
-.project-card:hover { border-color: rgba(0, 245, 212, 0.45); }
-.project-type {
-  margin-bottom: 0.45rem;
-  color: var(--accent2);
-  font-size: 0.7rem;
+
+.project-row:last-child {
+  border-bottom: 1px solid var(--rule);
 }
-.project-name { margin-bottom: 0.45rem; font-size: 1.15rem; }
-.project-desc { max-width: 680px; color: var(--muted); font-size: 0.9rem; }
-.project-actions { display: flex; gap: 0.55rem; flex-shrink: 0; }
-.project-link {
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 0.82rem;
-  cursor: pointer;
+
+.project-date {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  color: var(--quiet);
+  font-size: 0.64rem;
+  line-height: 1.6;
 }
-.project-link:hover { border-color: var(--accent2); color: var(--accent2); }
-.project-link-primary { background: var(--accent2); border-color: var(--accent2); color: var(--bg); }
-.project-link-primary:hover { color: var(--bg); opacity: 0.85; }
-.project-link:disabled { cursor: not-allowed; opacity: 0.55; }
-@media (max-width: 680px) {
-  .project-card { display: block; }
-  .project-actions { margin-top: 1rem; }
+
+.project-date span:first-child {
+  color: var(--ink);
+  font-size: 0.76rem;
+}
+
+.project-main {
+  min-width: 0;
+}
+
+.project-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.project-description {
+  max-width: 38rem;
+  margin: 0.65rem 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0;
+  padding: 0;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  list-style: none;
+}
+
+.project-preview {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper-shade);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.project-preview img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-row:hover .project-preview,
+.project-row:focus-within .project-preview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+}
+
+.project-links a {
+  color: var(--quiet);
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .project-row {
+    grid-template-columns: 68px minmax(0, 1fr) 180px;
+    column-gap: 1rem;
+    min-height: 160px;
+  }
+
+  .project-preview {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-heading {
+    display: block;
+    margin-bottom: 2rem;
+  }
+
+  .projects-count {
+    margin-top: 1rem;
+  }
+
+  .project-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    padding-block: 1.35rem;
+  }
+
+  .project-date {
+    font-size: 0.56rem;
+  }
+
+  .project-name {
+    font-size: 2rem;
+  }
+
+  .project-description {
+    font-size: 0.84rem;
+  }
+
+  .project-preview {
+    display: block;
+    grid-column: 2;
+    width: min(100%, 320px);
+    margin-top: 1.1rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview {
+    transition: none;
+  }
 }
 </style>

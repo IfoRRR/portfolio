@@ -2,112 +2,152 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 :root {
-  --bg: #1b263b;
-  --surface: #243552;
-  --border: rgba(255, 255, 255, 0.12);
-  --text: #f8f9fc;
-  --muted: #b7c0d2;
-  --accent1: #f72585;
-  --accent2: #f72585;
-  --accent3: #415a77;
-  --glow: rgba(247, 37, 133, 0.24);
+  color-scheme: light;
+  font-family: 'Golos Text', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --paper: #f7f5f0;
+  --paper-shade: #efece6;
+  --ink: #181817;
+  --quiet: #6e6d68;
+  --accent: #b84a27;
+  --rule: #dcd8ce;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Golos Text', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--paper);
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
+  min-width: 320px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 .mono {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--mono);
 }
 
 .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+  width: min(100% - 3rem, 1240px);
+  margin-inline: auto;
 }
 
-section {
-  padding: 5rem 0;
+.section {
+  padding-block: clamp(7.5rem, 12vw, 11rem);
+  border-top: 1px solid var(--rule);
 }
 
-.section-title {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  color: var(--text);
+.section-heading {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
 }
 
-.section-sub {
-  color: var(--muted);
-  margin-bottom: 2.5rem;
-  font-size: 1.05rem;
+.section-intro {
+  max-width: 34rem;
+  margin: 1.25rem 0 3.5rem;
+  color: var(--quiet);
 }
 
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
+.loading-screen {
+  display: grid;
+  min-height: 70vh;
+  place-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 2rem;
+  text-align: center;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+.loading-screen p {
+  margin: 0;
 }
 
-.btn-primary {
-  background: var(--accent1);
-  color: white;
-  box-shadow: 0 4px 24px var(--glow);
+.loader,
+.hint {
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.8rem;
 }
 
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
+.error-msg {
+  color: var(--accent);
 }
 
-.btn-outline:hover {
-  background: rgba(247, 37, 133, 0.1);
-  border-color: var(--accent1);
+.footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.72rem;
 }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+@media (max-width: 700px) {
+  .container {
+    width: min(100% - 2rem, 1240px);
+  }
+
+  .section {
+    padding-block: 5.5rem;
+  }
+
+  .section-intro {
+    margin-bottom: 2rem;
+  }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.fade-up {
-  animation: fade-up 0.7s ease forwards;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
