@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: portfolio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
