@@ -15,7 +15,7 @@ const projectDefinitions = [
     name: 'URL Shortener',
     description: 'Сервис коротких ссылок с API, Vue-интерфейсом и хранением данных.',
     language: 'Go + Vue',
-    demo: '/shortener/',
+    demo: 'https://portfolio-gpt5-shortener-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/URL-SHORTENER',
   },
   {
@@ -25,7 +25,7 @@ const projectDefinitions = [
     name: 'WebSocket Chat',
     description: 'Чат с комнатами, real-time сообщениями и REST API.',
     language: 'Go + WebSocket',
-    demo: '/chat/',
+    demo: 'https://portfolio-gpt5-chat-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/WEB-socket',
   },
   {
@@ -35,7 +35,7 @@ const projectDefinitions = [
     name: 'Quiz',
     description: 'Многопользовательский квиз с WebSocket-событиями.',
     language: 'Go + WebSocket',
-    demo: '/quiz/',
+    demo: 'https://portfolio-gpt5-quiz-demo.onrender.com/',
     github: 'https://github.com/IfoRRR/vk-quiz',
   },
   {
@@ -45,7 +45,7 @@ const projectDefinitions = [
     name: 'Kanban / Cases',
     description: 'Доска задач и демонстрация работы с комнатами.',
     language: 'Go',
-    demo: '/board/',
+    demo: 'https://portfolio-gpt5-kanban-demo.onrender.com/board/',
     github: 'https://github.com/IfoRRR/vk-kanban',
   },
   {
@@ -55,7 +55,7 @@ const projectDefinitions = [
     name: 'Переговорные',
     description: 'Бронирование переговорных комнат без двойных броней.',
     language: 'Go + PostgreSQL',
-    demo: '/meeting/',
+    demo: null,
     github: 'https://github.com/IfoRRR/meeting-room-mvp',
   },
 ]
@@ -94,10 +94,14 @@ function trackAndOpen(project, url, type) {
             </div>
             <div class="project-actions">
               <button
+                v-if="definition.demo"
                 class="project-link project-link-primary"
                 @click="trackAndOpen(definition, definition.demo, 'demo')"
               >
                 Демо
+              </button>
+              <button v-else class="project-link project-link-primary" disabled title="Для демо нужна PostgreSQL">
+                Демо требует БД
               </button>
               <button
                 class="project-link"
@@ -156,6 +160,7 @@ function trackAndOpen(project, url, type) {
 .project-link:hover { border-color: var(--accent2); color: var(--accent2); }
 .project-link-primary { background: var(--accent2); border-color: var(--accent2); color: var(--bg); }
 .project-link-primary:hover { color: var(--bg); opacity: 0.85; }
+.project-link:disabled { cursor: not-allowed; opacity: 0.55; }
 @media (max-width: 680px) {
   .project-card { display: block; }
   .project-actions { margin-top: 1rem; }

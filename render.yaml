@@ -6,3 +6,94 @@ services:
     dockerfilePath: ./Dockerfile.render
     dockerContext: .
     healthCheckPath: /api/health
+
+  - type: web
+    name: portfolio-gpt5-chat-demo
+    runtime: go
+    repo: https://github.com/IfoRRR/WEB-socket
+    branch: main
+    plan: free
+    buildCommand: mkdir -p bin && go build -o bin/chat .
+    startCommand: ./bin/chat
+    healthCheckPath: /ping
+    envVars:
+      - key: GO_VERSION
+        value: 1.25.0
+      - key: PORT
+        value: "8080"
+
+  - type: web
+    name: portfolio-gpt5-quiz-demo
+    runtime: go
+    repo: https://github.com/IfoRRR/vk-quiz
+    branch: main
+    plan: free
+    buildCommand: mkdir -p bin && go build -o bin/quiz ./cmd/quiz
+    startCommand: ./bin/quiz
+    healthCheckPath: /health
+    envVars:
+      - key: GO_VERSION
+        value: 1.25.0
+      - key: HTTP_ADDR
+        value: 0.0.0.0:10000
+      - key: STATIC_DIR
+        value: static/quiz
+      - key: DATA_FILE
+        value: /tmp/quiz-store.json
+
+  - type: web
+    name: portfolio-gpt5-kanban-demo
+    runtime: go
+    repo: https://github.com/IfoRRR/vk-kanban
+    branch: main
+    plan: free
+    buildCommand: mkdir -p bin && go build -o bin/kanban ./cmd/cases
+    startCommand: ./bin/kanban
+    healthCheckPath: /ping
+    envVars:
+      - key: GO_VERSION
+        value: 1.25.0
+      - key: HTTP_ADDR
+        value: 0.0.0.0:10000
+      - key: STATIC_ROOT
+        value: static
+      - key: VUE_FILE
+        value: static/board/vue.global.prod.js
+      - key: ROOMS_FILE
+        value: /tmp/rooms.json
+      - key: BOARD_FILE
+        value: /tmp/board.json
+      - key: UPTIME_FILE
+        value: /tmp/uptime.json
+
+  - type: web
+    name: portfolio-gpt5-shortener-api
+    runtime: go
+    repo: https://github.com/IfoRRR/URL-SHORTENER
+    branch: main
+    plan: free
+    buildCommand: mkdir -p bin && go build -o bin/shortener ./cmd/URL-shortener
+    startCommand: ./bin/shortener
+    healthCheckPath: /
+    envVars:
+      - key: GO_VERSION
+        value: 1.25.0
+      - key: PORT
+        value: "8282"
+
+  - type: web
+    name: portfolio-gpt5-shortener-demo
+    runtime: static
+    repo: https://github.com/IfoRRR/URL-SHORTENER
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build -- --base=/
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_HOST
+        fromService:
+          name: portfolio-gpt5-shortener-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
